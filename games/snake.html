@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      text-align: center;
+    }
+    .game-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    canvas {
+      background: #0f2027;
+      border: 3px solid #1e3c72;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.5);
+      outline: none;
+      width: 400px;
+      height: 400px;
+      max-width: 95vw;  /* ✅ responsive for phones */
+      max-height: 95vw;
+    }
+    #gameUI { display: none; }
+    #status, #timer, #scoreBoard {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Snake Game 🐍</h1>
+
+  <!-- Mode Select -->
+  <div id="modeSelect">
+    <h3>Start Snake Game</h3>
+    <button class="game-btn" onclick="startGame()">▶ Play</button>
+  </div>
+
+  <!-- Game UI -->
+  <div id="gameUI">
+    <div class="game-container">
+      <canvas id="gameCanvas" width="400" height="400" tabindex="0"></canvas>
+    </div>
+    <p id="status">Use Arrow Keys to Control</p>
+    <p id="timer">⏳ Time Left: 60</p>
+    <p id="scoreBoard">Score: 0 | Best: 0</p>
+    <button class="game-btn" onclick="restart()">🔄 Restart</button>
+    <button class="game-btn" onclick="exitGame()">🚪 Exit to Hub</button>
+  </div>
+
+  <script src="snake.js"></script>
+</body>
+</html>
